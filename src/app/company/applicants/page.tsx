@@ -17,6 +17,7 @@ interface Applicant {
   jobId: string;
   jobTitle: string;
   studentName: string;
+  regNo: string;
   email: string;
   department: string;
   yearOfStudy: string;
@@ -138,7 +139,7 @@ export default function CompanyApplicantsPage() {
                           {a.studentName}
                         </p>
                         <p className="text-xs text-slate">
-                          {a.department} · {a.yearOfStudy} · {a.email}
+                          {a.regNo} · {a.department} · {a.yearOfStudy} · {a.email}
                         </p>
                         {a.headline && <p className="mt-1 text-xs text-slate">{a.headline}</p>}
                       </div>

@@ -35,6 +35,7 @@ export default function StudentCvPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [regNo, setRegNo] = useState("");
   const [phone, setPhone] = useState("");
   const [headline, setHeadline] = useState("");
   const [summary, setSummary] = useState("");
@@ -52,6 +53,7 @@ export default function StudentCvPage() {
       const data = await res.json();
       setName(data.name);
       setEmail(data.email);
+      setRegNo(data.regNo);
       setPhone(data.cv.phone);
       setHeadline(data.cv.headline);
       setSummary(data.cv.summary);
@@ -291,6 +293,7 @@ export default function StudentCvPage() {
         </div>
         <div className="mt-4 rounded-xl2 border border-slate-border bg-white p-8 text-slate-900 shadow-card">
           <h1 className="font-heading text-2xl font-bold">{name}</h1>
+          <p className="text-xs text-slate-600">Reg. No: {regNo}</p>
           <p className="text-sm text-slate-600">{headline}</p>
           <p className="mt-1 text-xs text-slate-600">
             {email}

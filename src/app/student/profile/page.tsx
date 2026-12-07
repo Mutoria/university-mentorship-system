@@ -10,6 +10,7 @@ import { useToast } from "@/components/ui/Toast";
 import { useSession } from "next-auth/react";
 
 interface StudentProfileData {
+  id: string;
   department: string;
   yearOfStudy: string;
   bio: string;
@@ -85,7 +86,7 @@ export default function StudentProfilePage() {
             <p className="font-heading text-base font-semibold text-charcoal dark:text-white">
               {profile.user.name}
             </p>
-            <p className="text-xs text-slate">{profile.department}</p>
+            <p className="text-xs text-slate">{profile.id} · {profile.department}</p>
           </div>
         </div>
 

@@ -28,6 +28,7 @@ function RegisterForm() {
     const password = String(form.get("password") ?? "");
     const department = String(form.get("department") ?? "");
     const companyName = String(form.get("companyName") ?? "");
+    const registrationNumber = String(form.get("registrationNumber") ?? "").trim().toUpperCase();
     const nextErrors: Record<string, string> = {};
 
     if (name.trim().length < 2) nextErrors.name = "Enter your full name";
@@ -37,6 +38,10 @@ function RegisterForm() {
       nextErrors.companyName = "Enter your company name";
     }
 
+    if (role === "student" && !/^[A-Z]\d{3}-\d{2}-\d{4}\/\d{4}$/.test(registrationNumber)) {
+      nextErrors.registrationNumber = "Format: C025-01-0121/2023";
+    }
+
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
@@ -44,7 +49,7 @@ function RegisterForm() {
     const res = await fetch("/api/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password, role, department, companyName }),
+      body: JSON.stringify({ name, email, password, role, department, companyName, registrationNumber }),
     });
     setIsLoading(false);
 
@@ -128,6 +133,14 @@ function RegisterForm() {
             error={errors.password}
             autoComplete="new-password"
           />
+          {role === "student" && (
+            <Input
+              name="registrationNumber"
+              label="Registration number"
+              placeholder="C025-01-0121/2023"
+              error={errors.registrationNumber}
+            />
+          )}
           {role !== "company" && (
             <Input
               name="department"

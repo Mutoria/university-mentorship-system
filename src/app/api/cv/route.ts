@@ -26,6 +26,7 @@ export async function GET() {
   const cv = profile.cv;
   return NextResponse.json({
     name: profile.user.name,
+    regNo: profile.id,
     email: profile.user.email,
     cv: {
       phone: cv?.phone ?? "",

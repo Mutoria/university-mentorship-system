@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeProvider";
 import { ToastProvider } from "@/components/ui/Toast";
 import { SessionProvider } from "@/context/SessionProvider";
-
-const heading = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  weight: ["500", "600", "700", "800"],
-});
-
-const body = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600"],
-});
 
 export const metadata: Metadata = {
   title: "MentorHub — University Students Mentorship System",
@@ -30,8 +19,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${heading.variable} ${body.variable} font-body`}>
-               <SessionProvider>
+      <body className="font-body">
+        <SessionProvider>
           <ThemeProvider>
             <ToastProvider>{children}</ToastProvider>
           </ThemeProvider>

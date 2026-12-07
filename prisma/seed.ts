@@ -124,6 +124,7 @@ async function main() {
       avatarColor: "bg-indigo",
       studentProfile: {
         create: {
+          id: "C025-01-0121/2023",
           department: "Computer Science",
           yearOfStudy: "3rd Year",
           bio: "Interested in machine learning and looking for internship guidance.",
@@ -144,6 +145,7 @@ async function main() {
       avatarColor: "bg-teal",
       studentProfile: {
         create: {
+          id: "C025-01-0122/2023",
           department: "Business Administration",
           yearOfStudy: "2nd Year",
           bio: "Trying to figure out which career path fits me best.",
@@ -164,6 +166,7 @@ async function main() {
       avatarColor: "bg-gold",
       studentProfile: {
         create: {
+          id: "C025-01-0123/2022",
           department: "Data Science",
           yearOfStudy: "Final Year",
           bio: "Working on my thesis and need help staying accountable.",

@@ -44,6 +44,7 @@ export async function GET() {
         jobId: a.opportunity.id,
         jobTitle: a.opportunity.title,
         studentName: a.student.user.name,
+        regNo: a.student.id,
         email: a.student.user.email,
         department: a.student.department,
         yearOfStudy: a.student.yearOfStudy,
