@@ -59,7 +59,7 @@ export default function StudentOpeningsPage() {
     const data = await res.json().catch(() => ({}));
     setIsSending(false);
     if (res.ok) {
-      showToast("Application sent. Your CV is under verification.", "success");
+      showToast(data.status === "SHORTLISTED" ? "Application verified: you are shortlisted!" : "Application verified. You were not selected this time.", "success");
       setSelected(null);
       setCoverNote("");
       load();

@@ -3,6 +3,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
 const TYPES = ["PART_TIME", "FULL_TIME", "INTERNSHIP"] as const;
+const MODES = ["PHYSICAL", "HYBRID", "ONLINE"] as const;
 
 export async function GET() {
   const session = await auth();
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
   const description = String(body?.description ?? "").trim();
   const location = String(body?.location ?? "").trim().slice(0, 120);
   const employmentType = String(body?.employmentType ?? "");
+  const workMode = String(body?.workMode ?? "");
   const deadline = new Date(`${String(body?.deadline ?? "")}T23:59:59`);
   const rawSkills: unknown[] = Array.isArray(body?.requiredSkills)
     ? body.requiredSkills
@@ -55,6 +57,9 @@ export async function POST(request: Request) {
   if (!TYPES.includes(employmentType as (typeof TYPES)[number])) {
     return NextResponse.json({ error: "Choose an employment type" }, { status: 400 });
   }
+  if (!MODES.includes(workMode as (typeof MODES)[number])) {
+    return NextResponse.json({ error: "Choose a work mode" }, { status: 400 });
+  }
   if (requiredSkills.length === 0) {
     return NextResponse.json({ error: "Add at least one required skill" }, { status: 400 });
   }
@@ -70,6 +75,7 @@ export async function POST(request: Request) {
       description,
       requiredSkills,
       employmentType: employmentType as (typeof TYPES)[number],
+      workMode: workMode as (typeof MODES)[number],
       location,
       deadline,
     },

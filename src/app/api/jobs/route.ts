@@ -55,6 +55,7 @@ export async function GET() {
         companyName: j.poster.companyProfile?.companyName ?? "Company",
         employmentType: j.employmentType,
         location: j.location,
+        workMode: j.workMode,
         deadline: j.deadline,
         requiredSkills: j.requiredSkills,
         matchScore: score,

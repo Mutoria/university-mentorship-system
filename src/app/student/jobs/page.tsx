@@ -18,6 +18,7 @@ interface Job {
   companyName: string;
   employmentType: string | null;
   location: string;
+  workMode: string | null;
   deadline: string;
   requiredSkills: string[];
   matchScore: number;
@@ -30,6 +31,12 @@ const typeLabels: Record<string, string> = {
   PART_TIME: "Part-time",
   FULL_TIME: "Full-time",
   INTERNSHIP: "Internship",
+};
+
+const modeLabels: Record<string, string> = {
+  PHYSICAL: "Physical",
+  HYBRID: "Hybrid",
+  ONLINE: "Online",
 };
 
 const statusBadge = {
@@ -70,7 +77,7 @@ export default function StudentJobsPage() {
     setIsSending(false);
 
     if (res.ok) {
-      showToast("Application sent. Your CV is under verification.", "success");
+      showToast(data.status === "SHORTLISTED" ? "Application verified: you are shortlisted!" : "Application verified. You were not selected this time.", "success");
       setSelected(null);
       setCoverNote("");
       load();
@@ -131,6 +138,7 @@ export default function StudentJobsPage() {
                     </h3>
                     <p className="text-sm text-slate">{job.companyName}</p>
                     <p className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate">
+                      {job.workMode && <span>{modeLabels[job.workMode]}</span>}
                       {job.employmentType && (
                         <span>{typeLabels[job.employmentType]}</span>
                       )}

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { scoreApplicant } from "@/lib/matching";
+import { scoreApplicant, SHORTLIST_THRESHOLD } from "@/lib/matching";
 
 export async function POST(
   request: Request,
@@ -63,13 +63,15 @@ export async function POST(
     experienceCount
   );
 
+  const status = score >= SHORTLIST_THRESHOLD ? "SHORTLISTED" : "NOT_SELECTED";
+
   const application = await prisma.application.create({
     data: {
       opportunityId: id,
       studentId: profile.id,
       matchScore: score,
       coverNote,
-      status: "UNDER_VERIFICATION",
+      status,
     },
   });
 
@@ -78,6 +80,14 @@ export async function POST(
       userId: opening.posterId,
       title: "New application",
       message: `${session.user.name} applied for ${opening.title}.`,
+    },
+  });
+
+  await prisma.notification.create({
+    data: {
+      userId: session.user.id,
+      title: status === "SHORTLISTED" ? "You have been shortlisted" : "Application update",
+      message: status === "SHORTLISTED" ? "You were shortlisted for " + opening.title + "." : "You were not selected for " + opening.title + ".",
     },
   });
 

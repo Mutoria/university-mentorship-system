@@ -15,6 +15,7 @@ export default function PostJobPage() {
   const [title, setTitle] = useState("");
   const [employmentType, setEmploymentType] = useState("PART_TIME");
   const [location, setLocation] = useState("");
+  const [workMode, setWorkMode] = useState("PHYSICAL");
   const [deadline, setDeadline] = useState("");
   const [skills, setSkills] = useState("");
   const [description, setDescription] = useState("");
@@ -29,6 +30,7 @@ export default function PostJobPage() {
       body: JSON.stringify({
         title,
         employmentType,
+        workMode,
         location,
         deadline,
         requiredSkills: skills,
@@ -75,6 +77,12 @@ export default function PostJobPage() {
               { label: "Internship", value: "INTERNSHIP" },
             ]}
           />
+          <Select
+            label="Work mode"
+            value={workMode}
+            onChange={(e) => setWorkMode(e.target.value)}
+            options={[{ label: "Physical", value: "PHYSICAL" }, { label: "Hybrid", value: "HYBRID" }, { label: "Online", value: "ONLINE" }]}
+            />
           <Input
             label="Location"
             value={location}

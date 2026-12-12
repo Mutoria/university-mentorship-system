@@ -124,6 +124,7 @@ export default async function CompanyDashboardPage() {
                     </p>
                     <p className="mt-1 text-xs text-slate">
                       {job.employmentType ? typeLabels[job.employmentType] : ""}
+                      {job.workMode ? " · " + job.workMode.charAt(0) + job.workMode.slice(1).toLowerCase() : ""}
                       {job.location ? ` · ${job.location}` : ""}
                       {" · Deadline "}
                       {job.deadline.toLocaleDateString("en-US", {

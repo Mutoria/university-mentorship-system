@@ -242,6 +242,7 @@ model Opportunity {
   description    String
   requiredSkills String[]
   employmentType EmploymentType?
+  workMode       WorkMode?
   location       String          @default("")
   deadline       DateTime
   active         Boolean         @default(true)
@@ -263,4 +264,10 @@ model Application {
   updatedAt     DateTime          @updatedAt
 
   @@unique([opportunityId, studentId])
+}
+
+enum WorkMode {
+  PHYSICAL
+  HYBRID
+  ONLINE
 }
